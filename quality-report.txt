@@ -1,0 +1,34 @@
+Laboratory records pulled: 107727
+Ranked rows kept: 12
+Removed or consolidated (first applicable reason):
+  Not a named blood glucose or lactate test: 103996
+  Not within a single identifiable ICU stay: 1548
+  No linked admission, time or numeric result: 555
+  Outside the first 48 hours or incomplete interval: 686
+  Repeated test type at the same time within a stay: 1
+  Distinct test events consolidated into aggregate intervals: 929
+
+
+Ranking: Highest percentage of eligible stays with glucose but no lactate entry first. Ties favour earlier intervals.
+Method: This analysis contains information from MIMIC-IV Clinical Database Demo v2.2 by Johnson and colleagues, PhysioNet (2023), available under the Open Database License 1.0. We matched numeric blood results to exactly one of 140 ICU stays by patient, admission and chart time. We kept 941 unique stay, test and time combinations. Each four-hour interval includes its start and excludes its end. Counts include only stays spanning the full interval. A stay counts once per test per interval.
+Limits: This small, mixed ICU demo cannot estimate neuro-intensive care demand. Stays recur across windows and people can have several stays. No lab entry does not imply a missed test or a need to test. Blood results are distinct from tissue monitoring. Only aggregate counts are shown.
+
+10 random ranked rows, without replacement. Python seed 161226.
+Rank | Hours after ICU entry | Full stays in window | Glucose | Lactate | Glucose only of the two | Share %
+4 | 32–36 h | 86 | 36 | 18 | 21 | 24.4
+12 | 36–40 h | 85 | 22 | 14 | 12 | 14.1
+8 | 44–48 h | 74 | 21 | 13 | 13 | 17.6
+1 | 8–12 h | 134 | 69 | 40 | 36 | 26.9
+5 | 24–28 h | 106 | 36 | 13 | 24 | 22.6
+11 | 20–24 h | 117 | 29 | 17 | 18 | 15.4
+3 | 16–20 h | 124 | 47 | 24 | 31 | 25.0
+6 | 0–4 h | 137 | 82 | 63 | 29 | 21.2
+7 | 12–16 h | 130 | 35 | 20 | 23 | 17.7
+9 | 40–44 h | 81 | 20 | 10 | 14 | 17.3
+
+Sources
+MIMIC-IV Clinical Database Demo v2.2 https://physionet.org/content/mimic-iv-demo/2.2/
+Open Database License (ODbL) 1.0 https://physionet.org/content/mimic-iv-demo/view-license/2.2/
+Lab events https://physionet.org/files/mimic-iv-demo/2.2/hosp/labevents.csv.gz
+Test dictionary https://physionet.org/files/mimic-iv-demo/2.2/hosp/d_labitems.csv.gz
+ICU stays https://physionet.org/files/mimic-iv-demo/2.2/icu/icustays.csv.gz
